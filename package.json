@@ -12,7 +12,7 @@
   },
   "scripts": {
     "start": "node bin/peekaboop.js",
-    "test": "node --test test/*.test.js",
+    "test": "node --import ./test/isolate-env.js --test test/*.test.js",
     "demo": "node scripts/demo.js"
   },
   "repository": {

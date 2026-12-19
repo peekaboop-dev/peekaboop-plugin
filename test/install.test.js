@@ -21,7 +21,7 @@ test("the Claude Code plugin, skill, and stdio entry point are installable", () 
   assert.equal(marketplace.plugins[0].license, "MIT");
   assert.equal(plugin.version, pkg.version);
   assert.equal(pkg.bin.peekaboop, "./bin/peekaboop.js");
-  assert.equal(pkg.scripts.test, "node --test test/*.test.js");
+  assert.equal(pkg.scripts.test, "node --import ./test/isolate-env.js --test test/*.test.js");
   for (const entry of ["bin/", "lib/", "skills/", ".claude-plugin/", ".mcp.json", "README.md", "LICENSE"]) {
     assert.equal(pkg.files.includes(entry), true, entry);
   }

@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+env:
+  XDG_CONFIG_HOME: ""
+  PEEKABOOP_TOKEN: ""
+
 jobs:
   test:
     runs-on: ubuntu-latest
