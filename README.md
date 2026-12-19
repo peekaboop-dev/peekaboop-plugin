@@ -6,7 +6,7 @@ Use it from Claude Code, Cursor, or another MCP client. The product site is [htt
 
 You need Node.js 20 or newer. Nothing here is published to npm.
 
-Tagged releases are `v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.2.2`, and `v1.2.2`. Pin a tag when you want that version.
+Tagged releases are `v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.2.1`, and `v1.2.2`. Pin a tag when you want that version.
 
 ## Install in Claude Code
 
