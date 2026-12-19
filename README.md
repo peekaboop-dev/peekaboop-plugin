@@ -6,19 +6,21 @@ This repository is the agent install surface. It is a Claude Code plugin plus a 
 
 The server needs Node.js 20 or newer and has no runtime dependencies.
 
+Tagged releases are `v1.0.0` and `v1.1.0`. Pin a tag when you want that version. Omit the tag to follow `main`.
+
 ## Install in Claude Code
 
 In a Claude Code session:
 
 ```text
-/plugin marketplace add peekaboop-dev/peekaboop-plugin
+/plugin marketplace add peekaboop-dev/peekaboop-plugin#v1.1.0
 /plugin install peekaboop@peekaboop
 ```
 
 The same marketplace add works from a shell:
 
 ```bash
-claude plugin marketplace add peekaboop-dev/peekaboop-plugin
+claude plugin marketplace add peekaboop-dev/peekaboop-plugin#v1.1.0
 claude plugin install peekaboop@peekaboop
 ```
 
@@ -40,7 +42,7 @@ Add this to `~/.cursor/mcp.json` (or the project `.cursor/mcp.json`):
   "mcpServers": {
     "peekaboop": {
       "command": "npx",
-      "args": ["-y", "github:peekaboop-dev/peekaboop-plugin"]
+      "args": ["-y", "github:peekaboop-dev/peekaboop-plugin#v1.1.0"]
     }
   }
 }
@@ -55,7 +57,7 @@ Any client that can spawn a stdio MCP server can use the same command:
 ```json
 {
   "command": "npx",
-  "args": ["-y", "github:peekaboop-dev/peekaboop-plugin"]
+  "args": ["-y", "github:peekaboop-dev/peekaboop-plugin#v1.1.0"]
 }
 ```
 
@@ -169,3 +171,11 @@ npm run demo
 ```
 
 `npm test` covers discovery, STORE-mode zips, the caps, token storage, and every error fixture against a local HTTP server. `npm run demo` publishes `samples/hello` through the stdio server to a mock that answers with the contract fixtures.
+
+## Security
+
+Report a vulnerability privately as described in [SECURITY.md](SECURITY.md). Do not open a public issue for a security report.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
