@@ -10,7 +10,7 @@ test("the Claude Code plugin, skill, and stdio entry point are installable", () 
   const pkg = readJson(repoPath("package.json"));
   assert.equal(plugin.name, "peekaboop");
   assert.equal(marketplace.name, "peekaboop");
-  assert.equal(marketplace.owner.name, "ldiazderamond");
+  assert.equal(marketplace.owner.name, "peekaboop-dev");
   assert.equal(marketplace.plugins[0].name, "peekaboop");
   assert.equal(marketplace.plugins[0].source, "./");
   assert.equal(mcp.mcpServers.peekaboop.command, "node");

@@ -11,14 +11,14 @@ The server needs Node.js 20 or newer and has no runtime dependencies.
 In a Claude Code session:
 
 ```text
-/plugin marketplace add ldiazderamond/peekaboop-plugin
+/plugin marketplace add peekaboop-dev/peekaboop-plugin
 /plugin install peekaboop@peekaboop
 ```
 
 The same marketplace add works from a shell:
 
 ```bash
-claude plugin marketplace add ldiazderamond/peekaboop-plugin
+claude plugin marketplace add peekaboop-dev/peekaboop-plugin
 claude plugin install peekaboop@peekaboop
 ```
 
@@ -40,7 +40,7 @@ Add this to `~/.cursor/mcp.json` (or the project `.cursor/mcp.json`):
   "mcpServers": {
     "peekaboop": {
       "command": "npx",
-      "args": ["-y", "github:ldiazderamond/peekaboop-plugin"]
+      "args": ["-y", "github:peekaboop-dev/peekaboop-plugin"]
     }
   }
 }
@@ -55,7 +55,7 @@ Any client that can spawn a stdio MCP server can use the same command:
 ```json
 {
   "command": "npx",
-  "args": ["-y", "github:ldiazderamond/peekaboop-plugin"]
+  "args": ["-y", "github:peekaboop-dev/peekaboop-plugin"]
 }
 ```
 
