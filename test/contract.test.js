@@ -113,6 +113,7 @@ test("410 site_expired is the 14-day limit, and the 72-hour window stays revivab
   assert.doesNotMatch(ERROR_HELP.site_expired, /72/);
   const docs = [
     fs.readFileSync(repoPath("README.md"), "utf8"),
+    fs.readFileSync(repoPath("INTERNALS.md"), "utf8"),
     fs.readFileSync(repoPath("skills", "share-preview", "SKILL.md"), "utf8"),
     fs.readFileSync(repoPath("contract", "manifest.json"), "utf8"),
   ].join("\n");

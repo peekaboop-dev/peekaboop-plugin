@@ -15,6 +15,7 @@
     "test": "node --import ./test/isolate-env.js --test test/*.test.js",
     "demo": "node scripts/demo.js"
   },
+  "homepage": "https://peekaboop.dev/",
   "repository": {
     "type": "git",
     "url": "https://github.com/peekaboop-dev/peekaboop-plugin.git"

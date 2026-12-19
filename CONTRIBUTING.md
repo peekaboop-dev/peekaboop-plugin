@@ -13,6 +13,8 @@ npm run demo
 
 `package.json`, `.claude-plugin/plugin.json`, and `lib/mcp.js` `SERVER_INFO` must carry the same version.
 
+Implementation notes and the API contract are in [INTERNALS.md](INTERNALS.md).
+
 ## Pull requests
 
 Open a pull request against `main`. Keep the change focused, and say what a user or agent should see after it lands.

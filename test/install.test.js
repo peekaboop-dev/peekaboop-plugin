@@ -20,6 +20,11 @@ test("the Claude Code plugin, skill, and stdio entry point are installable", () 
   assert.equal(plugin.license, "MIT");
   assert.equal(marketplace.plugins[0].license, "MIT");
   assert.equal(plugin.version, pkg.version);
+  assert.equal(plugin.homepage, "https://peekaboop.dev/");
+  assert.equal(marketplace.plugins[0].homepage, "https://peekaboop.dev/");
+  assert.equal(pkg.homepage, "https://peekaboop.dev/");
+  assert.equal(plugin.repository, "https://github.com/peekaboop-dev/peekaboop-plugin");
+  assert.equal(marketplace.plugins[0].repository, "https://github.com/peekaboop-dev/peekaboop-plugin");
   assert.equal(pkg.bin.peekaboop, "./bin/peekaboop.js");
   assert.equal(pkg.scripts.test, "node --import ./test/isolate-env.js --test test/*.test.js");
   for (const entry of ["bin/", "lib/", "skills/", ".claude-plugin/", ".mcp.json", "README.md", "LICENSE"]) {
@@ -31,6 +36,8 @@ test("the Claude Code plugin, skill, and stdio entry point are installable", () 
   const security = fs.readFileSync(repoPath("SECURITY.md"), "utf8");
   assert.match(readme, /v1 does not honour `\.gitignore`/);
   assert.match(readme, /MIT\. See \[LICENSE\]\(LICENSE\)/);
+  assert.match(readme, /\[INTERNALS\.md\]\(INTERNALS\.md\)/);
+  assert.equal(fs.existsSync(repoPath("INTERNALS.md")), true);
   assert.match(readme, new RegExp(`peekaboop-dev/peekaboop-plugin#v${pkg.version}`));
   assert.match(readme, new RegExp(`github:peekaboop-dev/peekaboop-plugin#v${pkg.version}`));
   assert.match(mcpServer, new RegExp(`version: "${pkg.version}"`));

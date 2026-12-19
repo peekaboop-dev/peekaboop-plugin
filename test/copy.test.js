@@ -8,15 +8,16 @@ const readme = fs.readFileSync(repoPath("README.md"), "utf8");
 const skill = fs.readFileSync(repoPath("skills", "share-preview", "SKILL.md"), "utf8");
 
 test("the open-until time is not called quiet", () => {
-  const publishRow = readme.split("\n").find((line) => line.startsWith("| `publish`"));
   const skillLine = skill.split("\n").find((line) => line.startsWith("Tell the user the URL"));
-  for (const line of [publishRow, skillLine]) {
-    assert.match(line, /the time the link is open until/);
-    assert.match(line, /A link goes quiet only after 72 hours without a keep/);
-    assert.doesNotMatch(line, /goes quiet,/);
-    assert.doesNotMatch(line, /when the link goes quiet/);
-    assert.doesNotMatch(line, /when it goes quiet/);
-  }
+  assert.match(skillLine, /the time the link is open until/);
+  assert.match(skillLine, /A link goes quiet only after 72 hours without a keep/);
+  assert.doesNotMatch(skillLine, /goes quiet,/);
+  assert.doesNotMatch(skillLine, /when the link goes quiet/);
+  assert.doesNotMatch(skillLine, /when it goes quiet/);
+  assert.match(readme, /the public URL and a panel link/);
+  assert.match(readme, /After 72 hours without keep, the link goes quiet/);
+  assert.doesNotMatch(readme, /when the link goes quiet/);
+  assert.doesNotMatch(readme, /when it goes quiet/);
 });
 
 test("72 hours without keep is quiet, and keeping brings the same link back", () => {
@@ -79,7 +80,7 @@ test("README and the skill document 409 too_many_kept and 503 unavailable", () =
 });
 
 test("PEEKABOOP_TOKEN mentions keep", () => {
-  assert.match(readme, /PEEKABOOP_TOKEN`, when set, overrides the token file for republish, keep, rotate, and delete/);
+  assert.match(readme, /`PEEKABOOP_TOKEN`, when set, overrides the token file for republish, keep, rotate, and delete/);
   assert.match(skill, /`PEEKABOOP_TOKEN` overrides the token file for republish, keep, rotate, and delete/);
 });
 
@@ -87,4 +88,9 @@ test("an ended delete tells the agent the local record is already gone", () => {
   assert.match(skill, /had already ended/);
   assert.match(skill, /Do not ask the user to delete `peekaboop\.json` a second time/);
   assert.match(readme, /reports that the link had already ended/);
+  assert.match(readme, /https:\/\/peekaboop\.dev\//);
+  assert.doesNotMatch(readme, /STORE mode/);
+  assert.doesNotMatch(readme, /JSON-RPC/);
+  assert.doesNotMatch(readme, /## API contract/);
+  assert.match(fs.readFileSync(repoPath("INTERNALS.md"), "utf8"), /## API contract/);
 });
