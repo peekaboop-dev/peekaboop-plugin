@@ -53,7 +53,7 @@ Relay the tool error. Do not work around it by uploading the files another way.
 - `too_many_kept`: this address already has 5 links kept up. Delete one with `delete_site`, then keep another. The status is 409.
 - `unavailable`: keeping is unavailable. Publish without keep. That link lasts 72 hours. The status is 503.
 - `too_large` / `too_many_files`: the site is over the limit (500 files, 25 MB zipped, 50 MB unpacked). Ask the user what to remove, then call `publish` again. Do not trim the files yourself by zipping a subset outside the tool.
-- `rate_limited`: too many attempts from this address. The limit is 10 per minute. Wait and call the same tool once more. This applies to publish, keep, rotate, and delete.
+- `rate_limited`: too many attempts from this address. The limit is 10 per minute. A publish can also hit 100 successful publishes from this address in one day. Wait and call the same tool once more, or try again tomorrow if the daily limit was reached. This applies to publish, keep, rotate, and delete.
 - `ambiguous_target`: this is not a failed upload. Call `publish` again with `path`.
 
 If the peekaboop MCP server is not connected, say so and stop. Do not publish by any other means.

@@ -225,7 +225,7 @@ for (const rel of index.errors) {
           assert.equal(err.code, code);
           assert.equal(err.message.includes(ERROR_HELP[code]), true);
           if (code === "rate_limited") {
-            assert.equal(counted(err.message, ERROR_HELP.rate_limited), 1);
+            assert.equal(counted(err.message, fixture.body.error.message), 1);
             assert.equal(err.message.includes("Server said"), false);
             assert.equal(err.message.includes("Too many publishes"), false);
           } else {
