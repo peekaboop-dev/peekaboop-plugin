@@ -90,6 +90,8 @@ v1 does not honour `.gitignore`. A gitignored file is still published when it is
 
 A publish can include up to 500 files, 25 MB zipped, and 50 MB unpacked.
 
+The [terms](https://peekaboop.dev/terms) say what may be published. The [privacy page](https://peekaboop.dev/privacy) says what the service stores.
+
 ## The project file and the token
 
 A successful publish writes `peekaboop.json` in the project:
