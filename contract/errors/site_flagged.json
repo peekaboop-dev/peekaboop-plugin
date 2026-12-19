@@ -4,7 +4,8 @@
   "body": {
     "error": {
       "code": "site_flagged",
-      "message": "This preview was hidden after an image check. The URL has not expired. Do not publish a new link. Ask for a review if the image is from a game, film, or TV show."
+      "message": "This preview was hidden after an image check. The URL has not expired. Do not publish a new link. Ask for a review if the image is from a game, film, or TV show.",
+      "files": [{ "path": "images/cover-page.jpg", "reason": "violence" }]
     }
   }
 }

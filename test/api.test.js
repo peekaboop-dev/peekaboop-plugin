@@ -57,3 +57,31 @@ test("PEEKABOOP_API allows http only on loopback and never echoes credentials", 
     },
   );
 });
+
+test("site_flagged names the flagged files and the short reason", async () => {
+  await assert.rejects(
+    () =>
+      apiRequest({
+        env: { PEEKABOOP_API: "https://api.peekaboop.dev" },
+        method: "POST",
+        apiPath: "/v1/publish",
+        fetchImpl: async () =>
+          new Response(
+            JSON.stringify({
+              error: {
+                code: "site_flagged",
+                message: "This preview was hidden after an image check. The URL has not expired. Do not publish a new link. Ask for a review if the image is from a game, film, or TV show.",
+                files: [{ path: "images/cover-page.jpg", reason: "violence" }],
+              },
+            }),
+            { status: 409, headers: { "content-type": "application/json" } },
+          ),
+      }),
+    (err) => {
+      assert.equal(err.code, "site_flagged");
+      assert.match(err.message, /images\/cover-page\.jpg \(violence\)/);
+      assert.doesNotMatch(err.message, /0\.\d+/);
+      return true;
+    },
+  );
+});
