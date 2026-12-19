@@ -31,6 +31,8 @@ Tell the user the URL, the Panel line when the tool prints one, the time the lin
 
 - `created` is a new site. After 72 hours without keep, the link goes quiet. Keeping it brings the same link back. Tell the user the open-until time and the ends-for-good time. They can say "keep it up" and you call `keep_site`. Each keep gives 14 more days, up to 90 days from the first publish. The link then ends for good.
 - `replaced` is a new version of the existing site. The URL does not change. A link that was already kept up stays kept up.
+- After any publish, tell the user the images are checked and the preview is hidden if one is flagged. The publish result does not wait for that check.
+- If the publish result says `hidden: true`, the preview is not open yet. Tell the user it stays hidden until the new check finishes. If `flagged` lists files, name those files and the short reason. If the user removed or replaced a flagged image, wait for the check. If they say a violence or self-harm image should stay because it is from a game, film, or TV show, call `request_review` with that note. Do not publish a new link.
 - The token is stored in `~/.config/peekaboop/tokens.json` (or `$XDG_CONFIG_HOME/peekaboop/tokens.json`), or taken from `PEEKABOOP_TOKEN` when that variable is set. `PEEKABOOP_TOKEN` overrides the token file for republish, keep, rotate, and delete. It is never written into the project. Do not read the token file. Do not run `peekaboop token` in order to paste the token into the chat. Do not copy the token into `peekaboop.json`, a commit, or `.gitignore`.
 - `peekaboop.json` contains only `{ "slug": "..." }`. It is meant to be committed so teammates publish to the same URL. Do not edit `.gitignore` to hide it. Do not add a token to it.
 

@@ -1,7 +1,7 @@
 {
   "name": "peekaboop",
   "displayName": "Peekaboop",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Publish a local static prototype and get a live Peekaboop URL with /share-preview.",
   "author": {
     "name": "ldiazderamond",
