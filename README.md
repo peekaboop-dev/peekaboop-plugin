@@ -6,21 +6,21 @@ Use it from Claude Code, Cursor, or another MCP client. The product site is [htt
 
 You need Node.js 20 or newer. Nothing here is published to npm.
 
-Tagged releases are `v1.0.0` and `v1.1.0`. Pin a tag when you want that version.
+Tagged releases are `v1.0.0`, `v1.1.0`, and `v1.2.0`. Pin a tag when you want that version.
 
 ## Install in Claude Code
 
 In a Claude Code session:
 
 ```text
-/plugin marketplace add peekaboop-dev/peekaboop-plugin#v1.1.0
+/plugin marketplace add peekaboop-dev/peekaboop-plugin#v1.2.0
 /plugin install peekaboop@peekaboop
 ```
 
 From a shell:
 
 ```bash
-claude plugin marketplace add peekaboop-dev/peekaboop-plugin#v1.1.0
+claude plugin marketplace add peekaboop-dev/peekaboop-plugin#v1.2.0
 claude plugin install peekaboop@peekaboop
 ```
 
@@ -42,7 +42,7 @@ Add this to `~/.cursor/mcp.json`, or to the project's `.cursor/mcp.json`:
   "mcpServers": {
     "peekaboop": {
       "command": "npx",
-      "args": ["-y", "github:peekaboop-dev/peekaboop-plugin#v1.1.0"]
+      "args": ["-y", "github:peekaboop-dev/peekaboop-plugin#v1.2.0"]
     }
   }
 }
@@ -57,7 +57,7 @@ Any client that can start a local MCP server can use:
 ```json
 {
   "command": "npx",
-  "args": ["-y", "github:peekaboop-dev/peekaboop-plugin#v1.1.0"]
+  "args": ["-y", "github:peekaboop-dev/peekaboop-plugin#v1.2.0"]
 }
 ```
 

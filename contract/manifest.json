@@ -49,6 +49,7 @@
     "errors/token_required.json",
     "errors/invalid_token.json",
     "errors/site_not_found.json",
+    "errors/site_flagged.json",
     "errors/site_expired.json",
     "errors/too_large.json",
     "errors/too_many_files.json",

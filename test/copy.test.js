@@ -65,6 +65,12 @@ test("site_not_found says the name may have been taken down or blocked", () => {
   assert.match(ERROR_HELP.site_not_found, /blocked/);
 });
 
+test("site_flagged tells the agent not to publish a new link", () => {
+  assert.match(ERROR_HELP.site_flagged, /Do not publish a new link/);
+  assert.match(ERROR_HELP.site_flagged, /request_review/);
+  assert.match(skill, /site_flagged/);
+});
+
 test("README and the skill document 409 too_many_kept and 503 unavailable", () => {
   for (const doc of [readme, skill]) {
     assert.match(doc, /too_many_kept/);

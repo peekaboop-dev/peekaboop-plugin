@@ -13,6 +13,7 @@ const SPEC = {
   token_required: 401,
   invalid_token: 403,
   site_not_found: 404,
+  site_flagged: 409,
   site_expired: 410,
   too_large: 413,
   too_many_files: 413,

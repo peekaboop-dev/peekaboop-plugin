@@ -16,6 +16,7 @@ node bin/peekaboop.js
 | --- | --- | --- |
 | `publish` | optional `path`, optional `slug`, optional `keep` | Discover or take the given file/directory, zip it, upload it, and return the URL, the time the link is open until, when it ends for good, and whether the site was created or replaced. A link goes quiet only after 72 hours without a keep. Keeping it brings the same link back. `keep` gives 14 more days, up to 90 days from the first publish. |
 | `keep_site` | optional `path`, optional `slug` | Hold an existing link open without uploading again. Each keep gives 14 more days, up to 90 days from the first publish. After 72 hours without keep, the link goes quiet. Keeping it brings the same link back. |
+| `request_review` | required `note`, optional `path`, optional `slug` | Ask an operator to review a preview that was hidden after an image check. Does not publish a new link. |
 | `rotate_token` | optional `path`, optional `slug` | Ask the Worker for a new bearer token and store it outside the project. |
 | `delete_site` | optional `path`, optional `slug` | Delete the remote site and the local slug record. |
 
@@ -69,7 +70,8 @@ If `peekaboop.json` has a slug and neither the environment variable nor the toke
 The Worker implements the fixtures in [`contract/`](contract/manifest.json). Summary:
 
 - `POST /v1/publish` with `Content-Type: application/zip`. Optional `X-Peekaboop-Slug`, `X-Peekaboop-Keep: 1`, and `Authorization: Bearer <token>`. Response `{ url, slug, token?, expiresAt, endsAt, kept, version, notice? }`. `token` is present on the first publish only. `notice`, when present, is shown to the user.
-- `POST /v1/keep` with the bearer token and `X-Peekaboop-Slug`. Response `{ url, slug, expiresAt, endsAt, kept, version }`. The files are not replaced.
+    - `POST /v1/keep` with the bearer token and `X-Peekaboop-Slug`. Response `{ url, slug, expiresAt, endsAt, kept, version }`. The files are not replaced.
+    - `POST /v1/review` with the bearer token, `X-Peekaboop-Slug`, and JSON `{ "note" }`. The preview stays hidden.
 - `POST /v1/rotate` with the bearer token and `X-Peekaboop-Slug`. Response `{ token }`.
 - `DELETE /v1/sites/:slug` with the bearer token. Success is `204` with an empty body. This client treats any `2xx` as success.
 - Errors are `{ "error": { "code", "message" } }` with these statuses:
@@ -79,8 +81,8 @@ The Worker implements the fixtures in [`contract/`](contract/manifest.json). Sum
 | 400 | `invalid_zip`, `compressed_entry`, `unsafe_path`, `invalid_slug` |
 | 401 | `token_required` |
 | 403 | `invalid_token` |
-| 404 | `site_not_found` |
-| 409 | `too_many_kept` |
+    | 404 | `site_not_found` |
+    | 409 | `too_many_kept`, `site_flagged` |
 | 410 | `site_expired` |
 | 413 | `too_large`, `too_many_files` |
 | 429 | `rate_limited` |
